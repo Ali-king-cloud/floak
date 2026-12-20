@@ -1,122 +1,140 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { DESKTOP_ICONS, APP_REGISTRY } from "./data/apps";
+import { getAccentById, getWallpaperById } from "./data/wallpapers";
+import { SystemProvider, useSystem } from "./context/SystemContext";
+import { WindowProvider, useWindows } from "./context/WindowContext";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { TopBar } from "./components/TopBar";
+import { DesktopIcon } from "./components/DesktopIcon";
+import { Taskbar } from "./components/Taskbar";
+import { StartMenu } from "./components/StartMenu";
+import { MusicWidget } from "./components/MusicWidget";
+import { Window } from "./components/Window";
+import { BootScreen } from "./components/BootScreen";
+import { MobileShell } from "./components/MobileShell";
+import { FilesApp } from "./app/FilesApp";
+import { TerminalApp } from "./app/TerminalApp";
+import { NotesApp } from "./app/NotesApp";
+import { SettingsApp } from "./app/SettingsApp";
+import { PaintApp } from "./app/PaintApp";
+import { CalculatorApp } from "./app/CalculatorApp";
+import { BrowserApp } from "./app/BrowserApp";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function renderAppContent(id) {
+  switch (id) {
+    case "files":
+      return <FilesApp />;
+    case "terminal":
+      return <TerminalApp />;
+    case "notes":
+      return <NotesApp />;
+    case "settings":
+      return <SettingsApp />;
+    case "paint":
+      return <PaintApp />;
+    case "calculator":
+      return <CalculatorApp />;
+    case "browser":
+      return <BrowserApp />;
+    default:
+      return null;
+  }
 }
 
-export default App
+function RetroOSDesktop() {
+  const {
+    theme,
+    wallpaper,
+    accent,
+    setIsStartMenuOpen,
+    setFilesTargetFolder,
+    selectedDesktopIcon,
+    setSelectedDesktopIcon,
+  } = useSystem();
+  const { state, openWindow } = useWindows();
+  const isMobile = useMediaQuery("(max-width: 767px)");
+
+  const wp = getWallpaperById(wallpaper);
+  const acc = getAccentById(accent);
+
+  const wallpaperStyle =
+    wp.type === "image"
+      ? { backgroundImage: `url(${wp.src})`, backgroundSize: "cover", backgroundPosition: "center" }
+      : { background: wp.background };
+
+  const cssVars = {
+    "--os-accent": theme === "retro95" ? "#000080" : acc.color,
+    "--os-accent-soft": theme === "retro95" ? "#000080" : acc.soft,
+  };
+
+  return (
+    <div
+      className={`retro-os-root theme-${theme}`}
+      style={{ ...wallpaperStyle, ...cssVars }}
+      onClick={() => {
+        setIsStartMenuOpen(false);
+        setSelectedDesktopIcon(null);
+      }}
+    >
+      {theme !== "retro95" && <div className="wallpaper-vignette" aria-hidden="true" />}
+
+      {isMobile ? (
+        <MobileShell renderApp={renderAppContent} />
+      ) : (
+        <>
+          <TopBar />
+
+          <main className="desktop-workspace">
+            <div className="desktop-icons-col">
+              {DESKTOP_ICONS.map((icon) => (
+                <DesktopIcon
+                  key={icon.id}
+                  icon={icon.icon}
+                  label={icon.label}
+                  selected={selectedDesktopIcon === icon.id}
+                  onSelect={() => setSelectedDesktopIcon(icon.id)}
+                  onOpen={() => {
+                    if (icon.folder) setFilesTargetFolder(icon.folder);
+                    openWindow(icon.appId);
+                  }}
+                />
+              ))}
+            </div>
+
+            <MusicWidget />
+
+            {APP_REGISTRY.map((app) => {
+              const win = state.windows[app.id];
+              if (!win || !win.isOpen) return null;
+              return (
+                <Window
+                  key={app.id}
+                  win={win}
+                  icon={app.icon}
+                  isFocused={win.zIndex === state.topZIndex && !win.isMinimized}
+                >
+                  {renderAppContent(app.id)}
+                </Window>
+              );
+            })}
+
+            <StartMenu />
+          </main>
+
+          <Taskbar />
+        </>
+      )}
+
+      <BootScreen />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SystemProvider>
+      <WindowProvider>
+        <RetroOSDesktop />
+      </WindowProvider>
+    </SystemProvider>
+  );
+}
