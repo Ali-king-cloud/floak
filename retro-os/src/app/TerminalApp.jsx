@@ -155,6 +155,8 @@ export function TerminalApp() {
     setHistoryIdx(-1);
   };
 
+   
+  
   const closeTab = (e, tabId) => {
     e.stopPropagation();
     if (tabs.length === 1) {
