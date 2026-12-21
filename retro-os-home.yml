@@ -1,0 +1,158 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "RetroOS" [ref=e5] [cursor=pointer]
+    - generic [ref=e10]: Mon, Dec 21 · 9:16 PM
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - button "This PC" [ref=e26] [cursor=pointer]
+      - button "My Files" [ref=e33] [cursor=pointer]
+      - button "Recycle Bin" [ref=e40] [cursor=pointer]
+    - complementary "Music Player Widget" [ref=e47]:
+      - generic [ref=e48]:
+        - generic [ref=e51]:
+          - generic [ref=e52]: Dream Bigger
+          - generic [ref=e53]: Synthwave
+        - button "Hide widget (restore in Settings)" [ref=e54] [cursor=pointer]
+      - generic [ref=e56]:
+        - slider "Seek track" [ref=e57] [cursor=pointer]: "84"
+        - generic [ref=e58]:
+          - generic [ref=e59]: 1:24
+          - generic [ref=e60]: 3:56
+      - generic [ref=e61]:
+        - button "Shuffle" [ref=e62] [cursor=pointer]
+        - button "Previous track" [ref=e69] [cursor=pointer]
+        - button "Play" [ref=e72] [cursor=pointer]
+        - button "Next track" [ref=e75] [cursor=pointer]
+        - button "Repeat" [ref=e78] [cursor=pointer]
+    - region "My Files" [ref=e84]:
+      - generic [ref=e85]:
+        - generic [ref=e86]: My Files
+        - generic [ref=e93]:
+          - button "Minimize My Files" [ref=e94] [cursor=pointer]
+          - button "Maximize My Files" [ref=e96] [cursor=pointer]
+          - button "Close My Files" [ref=e99] [cursor=pointer]
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - button "Back" [disabled] [ref=e107]
+            - button "Forward" [disabled] [ref=e110]
+          - generic [ref=e113]: Home
+          - textbox "Search files..." [ref=e124]
+        - generic [ref=e125]:
+          - complementary [ref=e126]:
+            - button "Home" [ref=e127] [cursor=pointer]
+            - button "Desktop" [ref=e132] [cursor=pointer]
+            - button "Documents" [ref=e136] [cursor=pointer]
+            - button "Downloads" [ref=e141] [cursor=pointer]
+            - button "Pictures" [ref=e145] [cursor=pointer]
+            - button "Music" [ref=e151] [cursor=pointer]
+            - button "This PC" [ref=e157] [cursor=pointer]
+            - button "Recycle Bin" [ref=e161] [cursor=pointer]
+          - generic [ref=e167]:
+            - button "Documents 4 items" [ref=e168] [cursor=pointer]:
+              - generic [ref=e173]: Documents
+              - generic [ref=e174]: 4 items
+            - button "Pictures 3 items" [ref=e175] [cursor=pointer]:
+              - generic [ref=e181]: Pictures
+              - generic [ref=e182]: 3 items
+            - button "Music 3 tracks" [ref=e183] [cursor=pointer]:
+              - generic [ref=e189]: Music
+              - generic [ref=e190]: 3 tracks
+            - button "Projects 4 repos" [ref=e191] [cursor=pointer]:
+              - generic [ref=e197]: Projects
+              - generic [ref=e198]: 4 repos
+    - region "Notes" [ref=e200]:
+      - generic [ref=e201]:
+        - generic [ref=e202]: Notes
+        - generic [ref=e211]:
+          - button "Minimize Notes" [ref=e212] [cursor=pointer]
+          - button "Maximize Notes" [ref=e214] [cursor=pointer]
+          - button "Close Notes" [ref=e217] [cursor=pointer]
+      - generic [ref=e222]:
+        - complementary [ref=e223]:
+          - generic [ref=e224]:
+            - button "Ideas" [ref=e225] [cursor=pointer]
+            - button "Todo" [ref=e229] [cursor=pointer]
+            - button "Personal" [ref=e234] [cursor=pointer]
+          - generic [ref=e238]:
+            - button "New note" [ref=e239] [cursor=pointer]
+            - button "Delete active note" [ref=e241] [cursor=pointer]
+        - generic [ref=e245]:
+          - generic [ref=e246]:
+            - textbox "Note title" [ref=e247]: Ideas
+            - button "Text" [ref=e248] [cursor=pointer]
+          - generic [ref=e249]:
+            - generic [ref=e250]:
+              - button "Mark incomplete" [ref=e251] [cursor=pointer]: ✓
+              - generic [ref=e252] [cursor=pointer]: Build something amazing
+              - button "Remove item" [ref=e253] [cursor=pointer]
+            - generic [ref=e257]:
+              - button "Mark complete" [ref=e258] [cursor=pointer]
+              - generic [ref=e259] [cursor=pointer]: Improve UI/UX
+              - button "Remove item" [ref=e260] [cursor=pointer]
+            - generic [ref=e264]:
+              - button "Mark complete" [ref=e265] [cursor=pointer]
+              - generic [ref=e266] [cursor=pointer]: Add more apps
+              - button "Remove item" [ref=e267] [cursor=pointer]
+            - generic [ref=e271]:
+              - button "Mark complete" [ref=e272] [cursor=pointer]
+              - generic [ref=e273] [cursor=pointer]: Make it responsive
+              - button "Remove item" [ref=e274] [cursor=pointer]
+            - button "Add item" [ref=e278] [cursor=pointer]
+          - generic [ref=e281]: "✓ Last saved: 12:40 PM"
+    - region "Terminal" [ref=e284]:
+      - generic [ref=e285]:
+        - generic [ref=e286]: Terminal
+        - generic [ref=e292]:
+          - button "Minimize Terminal" [ref=e293] [cursor=pointer]
+          - button "Maximize Terminal" [ref=e295] [cursor=pointer]
+          - button "Close Terminal" [ref=e298] [cursor=pointer]
+      - generic [ref=e303]:
+        - generic [ref=e304]:
+          - button "Terminal" [ref=e305] [cursor=pointer]:
+            - button [ref=e307]
+          - button "New tab" [ref=e311] [cursor=pointer]
+        - generic [ref=e313]:
+          - generic [ref=e314]: RetroOS v1.0.0
+          - generic [ref=e315]: Type 'help' to see available commands.
+          - generic [ref=e316]: retroos> help
+          - generic [ref=e317]:
+            - generic [ref=e318]:
+              - generic [ref=e319]: help
+              - generic [ref=e320]: "- Show available commands"
+            - generic [ref=e321]:
+              - generic [ref=e322]: whoami
+              - generic [ref=e323]: "- Display user info"
+            - generic [ref=e324]:
+              - generic [ref=e325]: projects
+              - generic [ref=e326]: "- Show projects"
+            - generic [ref=e327]:
+              - generic [ref=e328]: skills
+              - generic [ref=e329]: "- Show skills"
+            - generic [ref=e330]:
+              - generic [ref=e331]: date
+              - generic [ref=e332]: "- Display current date & time"
+            - generic [ref=e333]:
+              - generic [ref=e334]: clear
+              - generic [ref=e335]: "- Clear terminal"
+            - generic [ref=e336]:
+              - generic [ref=e337]: matrix
+              - generic [ref=e338]: "- Start matrix animation"
+            - generic [ref=e339]:
+              - generic [ref=e340]: meofetch
+              - generic [ref=e341]: "- Show system info"
+          - generic [ref=e342]:
+            - generic [ref=e343]: retroos>
+            - textbox "Terminal command input" [ref=e344]
+  - contentinfo [ref=e346]:
+    - button "Desktop" [ref=e348] [cursor=pointer]
+    - toolbar "App Dock" [ref=e355]:
+      - button "RetroOS Menu" [ref=e356] [cursor=pointer]
+      - button "My Files" [ref=e360] [cursor=pointer]
+      - button "Notes" [ref=e366] [cursor=pointer]
+      - button "Terminal" [ref=e374] [cursor=pointer]
+      - button "Paint" [ref=e379] [cursor=pointer]
+      - button "Settings" [ref=e386] [cursor=pointer]
+    - generic [ref=e404]:
+      - generic [ref=e405]: 9:16 PM
+      - generic [ref=e406]: Mon, Dec 21

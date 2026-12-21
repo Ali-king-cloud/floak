@@ -79,7 +79,7 @@ function MatrixOverlay({ onExit }) {
     const draw = () => {
       ctx.fillStyle = "rgba(7, 12, 8, 0.14)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#4ade80";
+      ctx.fillStyle = "#ff0000";
       ctx.font = `${fontSize}px ui-monospace, Consolas, monospace`;
 
       for (let i = 0; i < drops.length; i += 1) {
