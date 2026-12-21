@@ -30,12 +30,14 @@ const COMMAND_LIST = [
   "uptime",
 ];
 
+
 function createWelcomeLines() {
   return [
     { type: "banner", text: "RetroOS v1.0.0" },
     { type: "muted", text: "Type 'help' to see available commands." },
   ];
 }
+
 
 function createInitialHelp() {
   return [
