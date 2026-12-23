@@ -34,7 +34,7 @@ const COMMAND_LIST = [
 function createWelcomeLines() {
   return [
     { type: "banner", text: "RetroOS v1.0.0" },
-    { type: "muted", text: "Type 'help' to see available commands." },
+    { type: "muted", text: "bari mehnat lagi hai ye banane pr" },
   ];
 }
 
@@ -76,17 +76,23 @@ function MatrixOverlay({ onExit }) {
     const fontSize = 14;
     const cols = Math.floor(canvas.width / fontSize);
     const drops = Array(cols).fill(1);
-    const chars = "01RETROOSアイウエオカキクケコ";
+    const chars = "01RETROOSアイウエオカキクケコ ALI IBRAHIM";
 
     const draw = () => {
-      ctx.fillStyle = "rgba(7, 12, 8, 0.14)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.14)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#ff0000";
       ctx.font = `${fontSize}px ui-monospace, Consolas, monospace`;
 
+
+
       for (let i = 0; i < drops.length; i += 1) {
         const ch = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+
+        const columnHorizantal = i * fontSize;
+        const columnVertical = drops[i] * fontSize;
+
+        ctx.fillText(ch, columnHorizantal, columnVertical);
         if (drops[i] * fontSize > canvas.height && Math.random() > 0.96) {
           drops[i] = 0;
         }
@@ -135,7 +141,7 @@ export function TerminalApp() {
   useEffect(() => {
     if (!matrixMode) return;
     const onKey = (e) => {
-      if (e.key === "Escape" || e.key === "q") setMatrixMode(false);
+      if (e.key === "Escape" || e.key === "Space") setMatrixMode(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
